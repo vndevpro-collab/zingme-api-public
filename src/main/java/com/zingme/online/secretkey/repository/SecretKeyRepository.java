@@ -15,20 +15,20 @@ public interface SecretKeyRepository
 
     Optional<SecretKey> findByIdKey(String idKey);
 
-    Optional<SecretKey> findFirstByIsActiveTrueOrderByCreatedAtDesc();
+    Optional<SecretKey> findFirstByActiveTrueOrderByCreatedAtDesc();
 
     @Modifying
     @Query("""
         UPDATE SecretKey s
-        SET s.isActive = false
-        WHERE s.isActive = true
+        SET s.active = false
+        WHERE s.active = true
     """)
     int deactivateAllActiveKeys();
 
     @Modifying
     @Query("""
         DELETE FROM SecretKey s
-        WHERE s.isActive = false
+        WHERE s.active = false
         AND s.createdAt < :retentionDate
     """)
     int deleteOldInactiveKeys(

@@ -1,5 +1,6 @@
 package com.zingme.online.common;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
@@ -9,8 +10,10 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
+@RequiredArgsConstructor
 public class EncryptionService {
 
     private static final String ALGORITHM = "AES/GCM/NoPadding";
@@ -21,17 +24,20 @@ public class EncryptionService {
 
     private final SecureRandom secureRandom = new SecureRandom();
 
-    private SecretKeySpec getEncryptionKey() {
-        String key = System.getenv("MESSAGE_ENCRYPTION_KEY");
+    @Value("${app.encryption.message-key}")
+    private String messageEncryptionKey;
 
-        if (key == null || key.isBlank()) {
+    private SecretKeySpec getEncryptionKey() {
+
+
+        if (messageEncryptionKey == null || messageEncryptionKey.isBlank()) {
             throw new IllegalStateException(
                     "MESSAGE_ENCRYPTION_KEY environment variable is not set"
             );
         }
 
         try {
-            byte[] keyBytes = java.util.HexFormat.of().parseHex(key);
+            byte[] keyBytes = java.util.HexFormat.of().parseHex(messageEncryptionKey);
 
             if (keyBytes.length != KEY_LENGTH) {
                 throw new IllegalStateException(

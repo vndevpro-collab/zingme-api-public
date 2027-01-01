@@ -28,10 +28,7 @@ import java.util.Set;
                         columnList = "parentGroupId, name",
                         unique = true
                 ),
-                @Index(
-                        name = "idx_groups_category_group",
-                        columnList = "category_group"
-                )
+
         }
 )
 @Getter

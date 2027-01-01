@@ -65,17 +65,36 @@ public class Users {
     @Column(name = "createdAt")
     private Instant createdAt;
 
+    @Column(name = "passwordChangedAt", nullable = true)
+    private Instant passwordChangedAt;
+
     @Column(name = "otp", length = 10)
     private String otp;
 
     @Column(name = "otpExpiry")
     private Instant otpExpiry;
 
+    @Column(name = "lastSeen")
+    private Instant lastSeen;
+
     @Column(name = "twoFactorSecret")
     private String twoFactorSecret;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = true, length = 20)
+    private UserPlan plan = UserPlan.free;
+
     @Column(name = "isTwoFactorEnabled", nullable = false)
     private Boolean isTwoFactorEnabled = false;
+
+    @Column(name = "activateEmail", nullable = true)
+    private Boolean activateEmail = true;
+
+    @Column(name = "isPro", nullable = true)
+    private Boolean isPro = false;
+
+    @Column(name = "isVerifiedBadge", nullable = false)
+    private Boolean isVerifiedBadge = false;
 
     @Column(name = "otpAttempts", nullable = false)
     private Integer otpAttempts = 0;
@@ -88,6 +107,12 @@ public class Users {
 
     @Column(name = "otpLockUntil")
     private Instant otpLockUntil;
+
+    @Column(name = "date")
+    private Instant date;
+
+    @Column(name = "online", nullable = true)
+    private Boolean online = false;
 
     @Column(name = "backupCodeFailedAttempts", nullable = false)
     private Integer backupCodeFailedAttempts = 0;

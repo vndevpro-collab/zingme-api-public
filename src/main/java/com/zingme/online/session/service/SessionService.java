@@ -1,7 +1,7 @@
 package com.zingme.online.session.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
 import com.zingme.online.session.dto.SessionData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.Cursor;
@@ -31,7 +31,6 @@ public class SessionService {
     private final PasswordEncoder passwordEncoder;
     private final ObjectMapper objectMapper;
 
-    // DTO đầu vào khi tạo session
     public record CreateSessionParams(
             String userId,
             String sessionId,
@@ -45,7 +44,6 @@ public class SessionService {
     ) {
     }
 
-    // 1. Tạo session
     public void createSession(CreateSessionParams params) {
 
         String userId = params.userId();
@@ -107,14 +105,13 @@ public class SessionService {
                     refreshKey, refreshHash, duration
             );
 
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException(
                     "Cannot serialize session data", e
             );
         }
     }
 
-    // 2. Thu hồi các thiết bị khác
     public void revokeOtherDevices(
             String userId,
             String currentDeviceId
@@ -182,7 +179,6 @@ public class SessionService {
         deleteKeys(revokeKeys);
     }
 
-    // 4. Rotate refresh token
     public void rotateRefreshToken(
             String userId,
             String sessionId,
@@ -211,7 +207,6 @@ public class SessionService {
         return redisTemplate.opsForValue().get(key);
     }
 
-    // 6. Lấy session theo sessionId
     public SessionData getSessionBySessionId(String sessionId) {
 
         String sessionJson = redisTemplate.opsForValue().get(
@@ -247,7 +242,6 @@ public class SessionService {
         ));
     }
 
-    // 9. SCAN Redis keys
     public List<String> scanKeys(String pattern) {
 
         return redisTemplate.execute(
@@ -300,7 +294,6 @@ public class SessionService {
         deleteKeys(allKeys);
     }
 
-    // 11. Gia hạn session
     public void extendSession(
             String userId,
             String sessionId
@@ -323,7 +316,7 @@ public class SessionService {
     private SessionData parseSession(String json) {
         try {
             return objectMapper.readValue(json, SessionData.class);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException(
                     "Invalid session JSON", e
             );

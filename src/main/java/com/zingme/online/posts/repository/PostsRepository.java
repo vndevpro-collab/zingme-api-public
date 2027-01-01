@@ -16,7 +16,7 @@ public interface PostsRepository extends
         SELECT p
         FROM Posts p
         WHERE p.user.id = :userId
-          AND p.groupId IS NULL
+          AND p.group IS NULL
         ORDER BY p.createdAt DESC
     """)
     List<Posts> findProfilePosts(

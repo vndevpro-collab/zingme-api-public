@@ -12,6 +12,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import jakarta.annotation.PostConstruct;
 import java.security.KeyPair;
 import java.security.KeyPairGenerator;
 import java.security.interfaces.RSAPrivateKey;
@@ -35,17 +36,17 @@ public class JwtKeyService {
 
     private SecretKey activeKey;
 
-    @jakarta.annotation.PostConstruct
+    @PostConstruct
     public void initialize() {
 
         SecretKey key = secretKeyRepository
-                .findFirstByIsActiveTrueOrderByCreatedAtDesc()
+                .findFirstByActiveTrueOrderByCreatedAtDesc()
                 .orElse(null);
 
         if (key == null) {
             createInitialKey();
             key = secretKeyRepository
-                    .findFirstByIsActiveTrueOrderByCreatedAtDesc()
+                    .findFirstByActiveTrueOrderByCreatedAtDesc()
                     .orElseThrow(() ->
                             new IllegalStateException("No active RSA key")
                     );
@@ -54,7 +55,6 @@ public class JwtKeyService {
         this.activeKey = decryptPrivateKey(key);
     }
 
-    // Generate RSA 2048
     private KeyPair generateKeyPair() throws Exception {
 
         KeyPairGenerator generator =
@@ -260,7 +260,6 @@ public class JwtKeyService {
         );
     }
 
-    // Xóa key cũ sau 180 ngày
     @Scheduled(cron = "0 0 4 * * *", zone = "Asia/Ho_Chi_Minh")
     @Transactional
     public void handleOldKeysCleanup() {

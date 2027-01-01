@@ -25,7 +25,6 @@ public interface GroupsRepository extends JpaRepository<Groups, String> {
 
 
 
-    // Kiểm tra user có phải admin bổ sung không
     boolean existsByIdAndAdmins_Id(
             String groupId,
             String userId
@@ -34,7 +33,7 @@ public interface GroupsRepository extends JpaRepository<Groups, String> {
 
     @Query("""
         SELECT DISTINCT g
-        FROM Group g
+        FROM Groups g
         LEFT JOIN g.members u
         LEFT JOIN FETCH g.parentGroup
         WHERE u.id = :userId

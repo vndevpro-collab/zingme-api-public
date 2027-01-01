@@ -80,7 +80,6 @@ public class NotificationsGateway {
             );
         });
 
-        server.start();
     }
 
     private void setOnlinePresence(String userId, String socketId) {
@@ -156,8 +155,4 @@ public class NotificationsGateway {
         );
     }
 
-    @PreDestroy
-    public void stop() {
-        server.stop();
-    }
 }

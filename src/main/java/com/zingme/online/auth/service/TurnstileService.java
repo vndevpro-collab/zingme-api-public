@@ -18,7 +18,7 @@ public class TurnstileService {
             "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
     private final RestClient restClient = RestClient.create();
-    @Value("${cloudflare.turnstile.secret}")
+    @Value("${app.turnstile.secret-key}")
     private String captchaSecret;
 
     public void verify(String token, String ip) {

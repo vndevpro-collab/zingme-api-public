@@ -2,7 +2,7 @@ package com.zingme.online.posts.model;
 
 import com.zingme.online.users.model.Users;
 import com.zingme.online.groups.model.Groups;
-import com.zingme.online.categories.model.CategoryPost;
+import com.zingme.online.category_posts.model.CategoryPost;
 import com.zingme.online.comments.model.Comments;
 import com.zingme.online.reactions.model.Reaction;
 

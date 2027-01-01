@@ -1,6 +1,6 @@
 package com.zingme.online.posts.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.zingme.online.posts.dto.PostCursor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
